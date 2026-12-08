@@ -90,18 +90,18 @@ The JSON schemas for every file are in [`references/state-contract.md`](referenc
 
 ## Output
 
-Run Directory `./credential-exposure-triage-<YYYYMMDD>-<HHMMSS>/` (the run id already carries the mode name — nothing prepends to it). The **run id is the Run Directory's own name** — that is the authoritative source for `run_id` in every written file and for the `--import` run-id check (no separate RUNID file). Secure it immediately after writing, applying `700` to directories and `600` to files so nested directories (`timeline/`, `signals/`, `handoff/`) stay traversable:
+Run Directory `<runsRoot>/<run_id>/`, with `run_id` = `credential-exposure-triage-<YYYYMMDD>-<HHMMSS>` (the run id already carries the mode name — nothing prepends to it). `runsRoot` and the per-run `--run-dir` override are defined in [`../../references/report-format.md`](../../references/report-format.md) and [`../../references/cross-account-defaults.md`](../../references/cross-account-defaults.md); an incident run holds account IDs, principals and attacker activity, so it always lands under `runsRoot`, never in the working directory. The **run id is the Run Directory's own name** — that is the authoritative source for `run_id` in every written file and for the `--import` run-id check (no separate RUNID file). Secure it immediately after writing, applying `700` to directories and `600` to files so nested directories (`timeline/`, `signals/`, `handoff/`) stay traversable:
 
 ```
-chmod 700 ./<run_id>
-find ./<run_id> -type d -exec chmod 700 {} +
-find ./<run_id> -type f -exec chmod 600 {} +
+chmod 700 <run_dir>
+find <run_dir> -type d -exec chmod 700 {} +
+find <run_dir> -type f -exec chmod 600 {} +
 ```
 
 (reports and evidence embed account IDs, IAM configuration, and masked key material.)
 
 ```
-./credential-exposure-triage-<YYYYMMDD>-<HHMMSS>/
+<runsRoot>/<run_id>/
 ├── subjects.json
 ├── target-plan.json                 (or discovery-plan.json on the discovery path)
 ├── signals.json
